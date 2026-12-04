@@ -21,7 +21,7 @@ const domains = [
   "app_website_dto_session",
 ] as const;
 type Domain = (typeof domains)[number];
-const views = ["all", "cat", "dog"] as const;
+const views = ["all", "tour"] as const;
 type View = (typeof views)[number];
 
 const banhmi = bake<Domain, View>({ domains, views });
@@ -128,3 +128,14 @@ export const dtoNotes = {
     `All DTOs' types are derived from the Drizzle ORM models.`,
   ),
 };
+
+banhmi
+  .VIEW("tour")
+  .NOTE("Welcome juniors to our early talent program.")
+  .FROM("app")
+  .NOTE("First, let's cover why we have a website")
+  .FROM("app_website")
+  .NOTE("Second, let's cover the technology stack for our website")
+  .FROM("app_website_stack_provider")
+  .FROM("app_website_stack_frontend")
+  .FROM("app_website_stack_backend");
