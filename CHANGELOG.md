@@ -1,5 +1,10 @@
 # Change log
 
+## v0.2.0
+
+- New API with `dough`, `bake`, and `eat` methods.
+- Schema context declaration helper, `schema`.
+
 ## v0.1.8
 
 - Un-Effect
