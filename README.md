@@ -8,89 +8,10 @@ We were building [Walker](https://github.com/lekhoinguyen06/walker) when we real
 
 For Walker, we need:
 
-- 1-shot context. How do we get all the information needed so that inference runs once?
-- Parameter. How does Walker builders orchestrate their context? For instance, larger models can have larger context, how do we orchestrate what matters, or what relavants?
-- Static. How does Walker builders has typed context query capability?
-
-## How
-
-### Concepts
-
-- Block: a singular unit of context.
-- Domain: a key representing our context domains.
-- View: each block can be tagged to many views to aggregate context in a selected manners
-
-## Usage
-
-### Installation
-
-```bash
-# NPM
-npm install -D banhmi
-
-# PNPM
-pnpm add -D banhmi
-
-# Yarn
-yarn add -D banhmi
-
-# Bun
-bun add -D banhmi
-```
-
-### Bake
-
-```/banhmi/banhmi.ts
-import { bake } from "../src";
-import { TSPlugin } from "../src/ts.plugin";
-
-const domains = [
-  "banhmi",
-  "banhmi_why",
-  "banhmi_concept",
-  "banhmi_concept_domain",
-  "banhmi_concept_view",
-  "banhmi_concept_block",
-  "banhmi_setup",
-  "banhmi_setup_installation",
-  "banhmi_setup_instance",
-  "banhmi_setup_write",
-] as const;
-type Domain = (typeof domains)[number];
-const views = ["all"] as const;
-type View = (typeof views)[number];
-
-const banhmi = bake<Domain, View>({
-  srcDir: "./banhmi",
-  outDir: "./banhmi/generated",
-  domains,
-  views,
-  plugins: [TSPlugin],
-});
-
-export const { TEXT, CODE } = banhmi;
-banhmi.write();
-```
-
-```bash
-bun run banhmi/banhmi.ts
-```
-
-### Example
-
-```/banhmi/src/index.mi.ts
-import { TEXT } from "../banhmi";
-
-TEXT(
-  `
-banhmi
-  `,
-  {
-    domain: "banhmi",
-    views: ["all"],
-  },
-);
-```
+- Query. How do we get all the information needed in 1-shot so that inference runs once?
+- Orchestartion. How does Walker builders orchestrate their context? For instance, larger models can have larger context, how do we orchestrate what matters, or what relavants?
+- Reusability. How to share context packages?
+- Type safe. When we share context packages, how to refer to the right context units with type safety?
 
 ## Roadmap
 
