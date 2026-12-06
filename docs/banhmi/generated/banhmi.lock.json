@@ -1,0 +1,11 @@
+{
+  "name": "banhmi",
+  "version": "0.2.0",
+  "tray": [
+    {
+      "domain": "banhmi",
+      "ubiquitous": "🍞 bánh mì",
+      "description": "\"bánh mì\" is a Vietnamese word that means \"bread\". Write your context as code."
+    }
+  ]
+}
