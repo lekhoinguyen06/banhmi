@@ -13,7 +13,7 @@ function getLock() {
 export const context = dough({
   name: "project",
   version: "1.0.0",
-  domains: ["domain", "domain_sub-domain"],
+  keys: ["domain", "domain_sub-domain"],
 });
 
 describe("lockfile", () => {

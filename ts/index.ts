@@ -4,7 +4,7 @@ import path from "node:path";
 type Dough<D extends string> = {
   name: string;
   version: string;
-  domains: readonly D[];
+  keys: readonly D[];
 };
 
 type Tray = Bread<string>[];
