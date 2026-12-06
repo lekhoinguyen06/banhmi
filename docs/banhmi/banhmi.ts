@@ -16,8 +16,7 @@ const banhmi = dough({
 const b = banhmi.bake({
   domain: "banhmi",
   ubiquitous: "🍞 bánh mì",
-  description:
-    '"bánh mì" is a Vietnamese word that means "bread". Write your context as code.',
+  description: '"bánh mì" is a Vietnamese word that means "bread".',
   content: {
     Why: [
       "We were building [Walker](https://github.com/lekhoinguyen06/walker) when we realized there are still a lot of short-comes in context management.",
@@ -26,6 +25,7 @@ const b = banhmi.bake({
       "  - How does Walker builders orchestrate their context? For instance, larger models can have larger context, how do we orchestrate what matters, or what relavants?",
       "- Type safety",
     ].join("\n"),
+    Feature: ["Write your context as code."].join("\n"),
   },
 });
 

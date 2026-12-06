@@ -5,9 +5,10 @@
     {
       "domain": "banhmi",
       "ubiquitous": "🍞 bánh mì",
-      "description": "\"bánh mì\" is a Vietnamese word that means \"bread\". Write your context as code.",
+      "description": "\"bánh mì\" is a Vietnamese word that means \"bread\".",
       "content": {
-        "Why": "We were building [Walker](https://github.com/lekhoinguyen06/walker) when we realized there are still a lot of short-comes in context management.\n- Query\n  - How do we get all the information needed in 1-shot so that inference runs once?\n  - How does Walker builders orchestrate their context? For instance, larger models can have larger context, how do we orchestrate what matters, or what relavants?\n- Type safety"
+        "Why": "We were building [Walker](https://github.com/lekhoinguyen06/walker) when we realized there are still a lot of short-comes in context management.\n- Query\n  - How do we get all the information needed in 1-shot so that inference runs once?\n  - How does Walker builders orchestrate their context? For instance, larger models can have larger context, how do we orchestrate what matters, or what relavants?\n- Type safety",
+        "Feature": "Write your context as code."
       }
     }
   ]
