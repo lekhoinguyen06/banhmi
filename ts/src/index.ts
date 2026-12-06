@@ -1,5 +1,6 @@
 import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { loader } from "./loader";
 
 type Dough<D extends string> = {
   name: string;
@@ -9,7 +10,7 @@ type Dough<D extends string> = {
 
 type Tray = Bread<string>[];
 
-type Eat = {
+export type Eat = {
   srcDir?: string;
   outDir?: string;
   ext?: string;
@@ -53,12 +54,13 @@ export function dough<const D extends string>({ name, version }: Dough<D>) {
       ext = ".mi.ts",
       plugins,
     }: Eat) => {
-      const files = readdirSync(srcDir);
+      await loader({
+        srcDir,
+        ext,
+      });
 
-      for (const file of files.filter((f) => f.endsWith(ext))) {
-        const entryPath = path.resolve(srcDir, file);
-        await import(entryPath);
-        console.log(`Loaded: ${entryPath}`);
+      for (const plugin of plugins ?? []) {
+        plugin(tray);
       }
 
       const lockFilePath = path.resolve(outDir, "banhmi.lock.json");

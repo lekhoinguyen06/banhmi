@@ -1,0 +1,30 @@
+import { readdirSync } from "node:fs";
+import type { Eat } from ".";
+import path from "node:path";
+
+function findFiles({ dir, ext }: { dir: string; ext: string }) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap(
+    (entry): string[] => {
+      const entryPath = path.join(dir, entry.name);
+
+      if (entry.isDirectory()) {
+        return findFiles({ dir: entryPath, ext });
+      }
+
+      return entry.isFile() && entry.name.endsWith(ext) ? [entryPath] : [];
+    },
+  );
+}
+
+export async function loader({
+  srcDir = "./",
+  ext = ".mi.ts",
+}: Pick<Eat, "srcDir" | "ext">) {
+  const files = findFiles({ dir: srcDir, ext });
+
+  for (const file of files.filter((f) => f.endsWith(ext))) {
+    const entryPath = path.resolve(srcDir, file);
+    await import(entryPath);
+    console.log(`Loaded: ${entryPath}`);
+  }
+}

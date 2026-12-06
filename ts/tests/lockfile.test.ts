@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { dough } from "..";
+import { dough } from "../src";
 import path from "node:path";
 import { readFileSync } from "node:fs";
 
