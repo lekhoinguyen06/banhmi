@@ -1,6 +1,6 @@
 import { readdirSync } from "node:fs";
-import type { Eat } from ".";
 import path from "node:path";
+import type { Eat } from "./type";
 
 function findFiles({ dir, ext }: { dir: string; ext: string }) {
   return readdirSync(dir, { withFileTypes: true }).flatMap(

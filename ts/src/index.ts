@@ -1,40 +1,7 @@
-import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { loader } from "./loader";
-
-type Dough<D extends string> = {
-  name: string;
-  version: string;
-  keys: readonly D[];
-};
-
-type Tray = Bread<string>[];
-
-export type Eat = {
-  srcDir?: string;
-  outDir?: string;
-  ext?: string;
-  plugins?: [(tray: Tray) => void];
-};
-
-type Bread<D extends string> = {
-  domain: D;
-  ubiquitous: string;
-  description: string;
-  content?: Record<string, any>;
-  clause?: Record<string, string>;
-  note?: Record<string, string>;
-};
-
-type Lock = {
-  name: string;
-  version: string;
-  tray: Tray;
-};
-
-type Schema<S> = {
-  [K in keyof S]-?: string;
-};
+import type { Bread, Dough, Eat, Lock, Tray } from "./type";
 
 export function dough<const D extends string>({ name, version }: Dough<D>) {
   const tray: Tray = [];
@@ -70,8 +37,3 @@ export function dough<const D extends string>({ name, version }: Dough<D>) {
     ref: <const B extends Bread<D>>(bread: B) => bread,
   };
 }
-
-export const schema =
-  <T>() =>
-  <const S extends Schema<T>>(schema: S) =>
-    schema;

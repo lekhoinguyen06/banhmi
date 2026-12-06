@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "bun run banhmi/banhmi.ts && astro build",
-    "dev": "bun run banhmi/banhmi.ts && astro dev",
+    "dev": "bun run banhmi/watch.ts",
     "preview": "astro preview",
     "start": "astro dev",
     "types:check": "astro sync && tsc --noEmit",
