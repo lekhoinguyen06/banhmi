@@ -1,10 +1,10 @@
 {
-  "name": "docs",
-  "version": "0.0.66",
+  "name": "banhmi-web",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "bun run banhmi/banhmi.ts && astro build",
+    "build": "astro build",
     "dev": "bun run banhmi/watch.ts",
     "preview": "astro preview",
     "start": "astro dev",
