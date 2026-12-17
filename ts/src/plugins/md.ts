@@ -11,7 +11,7 @@ export function MDPlugin({ outDir }: MDPluginProps) {
     for (const bread of tray) {
       const output: string[] = [
         "---",
-        `title: ${JSON.stringify(bread.domain)}`,
+        `title: ${JSON.stringify(bread.key)}`,
         `description: ${JSON.stringify(bread.description)}`,
         "---",
         `# ${bread.ubiquitous}`,
@@ -23,7 +23,7 @@ export function MDPlugin({ outDir }: MDPluginProps) {
           .map(([key, value]) => ` ### ${key}\n\n${value} `)
           .join("\n\n"),
       ];
-      const filePath = path.resolve(outDir, `${bread.domain}.mdx`);
+      const filePath = path.resolve(outDir, `${bread.key}.mdx`);
       mkdirSync(outDir, { recursive: true });
       writeFileSync(filePath, output.join("\n\n"));
     }

@@ -14,7 +14,7 @@ export type Eat = {
 };
 
 export type Bread<D extends string> = {
-  domain: D;
+  key: D;
   ubiquitous: string;
   description: string;
   declaration?: Record<string, any>;

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "tray": [
     {
-      "domain": "domain-first",
+      "key": "domain-first",
       "ubiquitous": "First",
       "description": "description",
       "declaration": {
@@ -14,7 +14,7 @@
       }
     },
     {
-      "domain": "domain-first-second",
+      "key": "domain-first-second",
       "ubiquitous": "First Second",
       "description": "description",
       "declaration": {
@@ -25,7 +25,7 @@
       }
     },
     {
-      "domain": "domain",
+      "key": "domain",
       "ubiquitous": "Domain",
       "description": "description",
       "declaration": {

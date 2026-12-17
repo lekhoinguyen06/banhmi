@@ -1,7 +1,7 @@
 import { context } from "../banhmi";
 
 context.bake({
-  domain: "domain-first-second",
+  key: "domain-first-second",
   ubiquitous: "First Second",
   description: "description",
   declaration: {

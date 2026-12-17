@@ -12,7 +12,7 @@ exports[`load should load from src/index.mi.ts 1`] = `
         "first": "first",
       },
       "description": "description",
-      "domain": "domain-first",
+      "key": "domain-first",
       "ubiquitous": "First",
     },
     {
@@ -23,7 +23,7 @@ exports[`load should load from src/index.mi.ts 1`] = `
         "second": "second",
       },
       "description": "description",
-      "domain": "domain-first-second",
+      "key": "domain-first-second",
       "ubiquitous": "First Second",
     },
     {
@@ -34,7 +34,7 @@ exports[`load should load from src/index.mi.ts 1`] = `
         "hello": "world",
       },
       "description": "description",
-      "domain": "domain",
+      "key": "domain",
       "ubiquitous": "Domain",
     },
   ],

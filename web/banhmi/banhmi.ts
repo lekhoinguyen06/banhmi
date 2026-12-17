@@ -14,7 +14,7 @@ const banhmi = dough({
 });
 
 const b = banhmi.bake({
-  domain: "banhmi",
+  key: "banhmi",
   ubiquitous: "🍞 bánh mì",
   description: '"bánh mì" is a Vietnamese word that means "bread".',
   declaration: {
