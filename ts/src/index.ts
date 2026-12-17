@@ -3,7 +3,16 @@ import path from "node:path";
 import { loader } from "./loader";
 import type { Bread, Dough, Eat, Lock, Tray } from "./type";
 
-export function dough<const D extends string>({ name, version }: Dough<D>) {
+export function dough<const D extends string>({
+  name,
+  version,
+}: Dough<D>): {
+  bake: <const B extends Bread<D>>(
+    bread: B & Record<Exclude<keyof B, keyof Bread<D>>, never>,
+  ) => B;
+  eat: (options: Eat) => Promise<void>;
+  ref: <const B extends Bread<D>>(bread: B) => B;
+} {
   const tray: Tray = [];
   const lock: Lock = {
     name,

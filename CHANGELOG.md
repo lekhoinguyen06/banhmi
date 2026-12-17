@@ -1,5 +1,9 @@
 # Change log
 
+## v0.2.1
+
+- Declare explicit return type for `dough` function.
+
 ## v0.2.0
 
 - New API with `dough`, `bake`, and `eat` methods.
