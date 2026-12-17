@@ -5,18 +5,18 @@ import { docsRoute } from "@/lib/shared";
 ---
 
 <Layout
-    title="Fumadocs on Astro"
-    description="The truly flexible docs framework on React.js."
+    title="Bánh Mì"
+    description='"bánh mì" is a Vietnamese word that means bread.'
 >
     <Home client:load pathname={Astro.url.pathname} params={Astro.params}>
         <div class="p-4 flex flex-col items-center justify-center text-center flex-1">
-            <h1 class="text-xl font-bold mb-2">🍞 bánh mì</h1>
+            <h1 class="text-6xl font-bold mb-2">🍞</h1>
             <p class="text-fd-muted-foreground mb-4">
-                "bánh mì" is a Vietnamese word that means "bread".
+                "bánh mì" is a Vietnamese word that means bread.
             </p>
             <a
                 class="text-sm bg-fd-primary text-fd-primary-foreground rounded-full font-medium px-4 py-2.5"
-                href={docsRoute}
+                href={docsRoute + "/banhmi"}
             >
                 Open Docs
             </a>

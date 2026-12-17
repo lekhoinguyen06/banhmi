@@ -3,12 +3,27 @@
   "version": "0.2.0",
   "tray": [
     {
-      "domain": "banhmi",
+      "key": "banhmi",
       "ubiquitous": "🍞 bánh mì",
-      "description": "\"bánh mì\" is a Vietnamese word that means \"bread\".",
+      "description": "\"bánh mì\" is a Vietnamese word that means bread.",
       "declaration": {
-        "Why": "We were building [Walker](https://github.com/lekhoinguyen06/walker) when we realized there are still a lot of short-comes in context management.\n- Query\n  - How do we get all the information needed in 1-shot so that inference runs once?\n  - How does Walker builders orchestrate their context? For instance, larger models can have larger context, how do we orchestrate what matters, or what relavants?\n- Type safety",
-        "Feature": "Write your context as code."
+        "Feature": "- Write your context as code.\n- Query your context"
+      }
+    },
+    {
+      "key": "banhmi_why",
+      "ubiquitous": "Why",
+      "description": "The reason behind 🍞 bánh mì.",
+      "declaration": {
+        "Origin": "We were building [Walker](https://github.com/lekhoinguyen06/walker) when we realized there are still a lot of short-comes in context management.\n- Query. How do we retrieve all the information needed so that walk inference runs once?\n- Modulization. How to reuse context across different projects?"
+      }
+    },
+    {
+      "key": "getting_started",
+      "ubiquitous": "Getting Started",
+      "description": "Prepare the dough, bake it, eat it.",
+      "declaration": {
+        "Installation": "```npm\nnpm i -D banhmi@latest\n```"
       }
     }
   ]
