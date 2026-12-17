@@ -2,11 +2,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { Tray } from "../type";
 
-type MDXPluginProps = {
+type MDPluginProps = {
   outDir: string;
 };
 
-export function MDXPlugin({ outDir }: MDXPluginProps) {
+export function MDPlugin({ outDir }: MDPluginProps) {
   return (tray: Tray) => {
     for (const bread of tray) {
       const output: string[] = [
@@ -16,13 +16,10 @@ export function MDXPlugin({ outDir }: MDXPluginProps) {
         "---",
         `# ${bread.ubiquitous}`,
         bread.description,
-        Object.entries(bread.content ?? {})
+        Object.entries(bread.declaration ?? {})
           .map(([key, value]) => ` ### ${key}\n\n${value} `)
           .join("\n\n"),
         Object.entries(bread.clause ?? {})
-          .map(([key, value]) => ` ### ${key}\n\n${value} `)
-          .join("\n\n"),
-        Object.entries(bread.note ?? {})
           .map(([key, value]) => ` ### ${key}\n\n${value} `)
           .join("\n\n"),
       ];

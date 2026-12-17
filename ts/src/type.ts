@@ -17,10 +17,8 @@ export type Bread<D extends string> = {
   domain: D;
   ubiquitous: string;
   description: string;
-  content?: Record<string, any>;
+  declaration?: Record<string, any>;
   clause?: Record<string, string>;
-  note?: Record<string, string>;
-  meta?: Record<string, string>;
 };
 
 export type Lock = {
