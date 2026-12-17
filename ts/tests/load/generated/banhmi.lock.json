@@ -1,0 +1,39 @@
+{
+  "name": "project",
+  "version": "1.0.0",
+  "tray": [
+    {
+      "domain": "domain-first",
+      "ubiquitous": "First",
+      "description": "description",
+      "declaration": {
+        "first": "first"
+      },
+      "clause": {
+        "rule": "rule"
+      }
+    },
+    {
+      "domain": "domain-first-second",
+      "ubiquitous": "First Second",
+      "description": "description",
+      "declaration": {
+        "second": "second"
+      },
+      "clause": {
+        "rule": "rule"
+      }
+    },
+    {
+      "domain": "domain",
+      "ubiquitous": "Domain",
+      "description": "description",
+      "declaration": {
+        "hello": "world"
+      },
+      "clause": {
+        "rule": "rule"
+      }
+    }
+  ]
+}

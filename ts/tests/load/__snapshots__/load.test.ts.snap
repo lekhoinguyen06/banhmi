@@ -1,0 +1,43 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`load should load from src/index.mi.ts 1`] = `
+{
+  "name": "project",
+  "tray": [
+    {
+      "clause": {
+        "rule": "rule",
+      },
+      "declaration": {
+        "first": "first",
+      },
+      "description": "description",
+      "domain": "domain-first",
+      "ubiquitous": "First",
+    },
+    {
+      "clause": {
+        "rule": "rule",
+      },
+      "declaration": {
+        "second": "second",
+      },
+      "description": "description",
+      "domain": "domain-first-second",
+      "ubiquitous": "First Second",
+    },
+    {
+      "clause": {
+        "rule": "rule",
+      },
+      "declaration": {
+        "hello": "world",
+      },
+      "description": "description",
+      "domain": "domain",
+      "ubiquitous": "Domain",
+    },
+  ],
+  "version": "1.0.0",
+}
+`;
