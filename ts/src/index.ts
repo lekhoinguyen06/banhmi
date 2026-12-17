@@ -11,7 +11,9 @@ export function dough<const D extends string>({ name, version }: Dough<D>) {
     tray,
   };
   return {
-    bake: <const B extends Bread<D>>(bread: B) => {
+    bake: <const B extends Bread<D>>(
+      bread: B & Record<Exclude<keyof B, keyof Bread<D>>, never>,
+    ) => {
       tray.push(bread);
       return bread;
     },

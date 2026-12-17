@@ -1,5 +1,5 @@
 import { dough } from "../../ts/src";
-import { MDXPlugin } from "../../ts/src/plugins/mdx";
+import { MDPlugin } from "../../ts/src/plugins/md";
 
 const banhmi = dough({
   name: "banhmi",
@@ -17,7 +17,7 @@ const b = banhmi.bake({
   domain: "banhmi",
   ubiquitous: "🍞 bánh mì",
   description: '"bánh mì" is a Vietnamese word that means "bread".',
-  content: {
+  declaration: {
     Why: [
       "We were building [Walker](https://github.com/lekhoinguyen06/walker) when we realized there are still a lot of short-comes in context management.",
       "- Query",
@@ -32,7 +32,7 @@ const b = banhmi.bake({
 banhmi.eat({
   outDir: new URL("./generated/", import.meta.url).pathname,
   plugins: [
-    MDXPlugin({
+    MDPlugin({
       outDir: new URL("../content/docs/banhmi/", import.meta.url).pathname,
     }),
   ],
