@@ -10,6 +10,7 @@ type MDPluginProps = {
   title?: string;
   outDir: string;
   fileName?: string;
+  ext?: string;
 };
 
 export function MDPlugin({
@@ -17,27 +18,29 @@ export function MDPlugin({
   outDir,
   fileName,
   title,
+  ext = "mdx",
 }: MDPluginProps) {
   return (tray: Tray) => {
     for (const bread of tray) {
-      const output: string[] = [
-        (frontMatter?.key
+      const frontMatterOutput = frontMatter?.key
+        ? [
+            "---",
+            `title: ${JSON.stringify(bread.ubiquitous)}`,
+            `description: ${JSON.stringify(bread.description)}`,
+            "---",
+          ].join("\n")
+        : frontMatter?.custom
           ? [
               "---",
-              `title: ${JSON.stringify(bread.ubiquitous)}`,
-              `description: ${JSON.stringify(bread.description)}`,
+              ...Object.entries(frontMatter.custom).map(
+                ([key, value]) => `${key}: ${value}`,
+              ),
               "---",
-            ]
-          : frontMatter?.custom
-            ? [
-                "---",
-                ...Object.entries(frontMatter.custom).map(
-                  ([key, value]) => `${key}: ${value}`,
-                ),
-                "---",
-              ]
-            : []
-        ).join("\n"),
+            ].join("\n")
+          : undefined;
+
+      const output: string[] = [
+        frontMatterOutput,
         ...(title ? [`# ${title}`] : []),
         bread.description,
         Object.entries(bread.declaration ?? {})
@@ -46,8 +49,9 @@ export function MDPlugin({
         Object.entries(bread.clause ?? {})
           .map(([key, value]) => ` ### ${key}\n\n${value} `)
           .join("\n\n"),
-      ];
-      const filePath = path.resolve(outDir, `${fileName ?? bread.key}.mdx`);
+      ].filter((section) => section !== undefined);
+
+      const filePath = path.resolve(outDir, `${fileName ?? bread.key}.${ext}`);
       mkdirSync(outDir, { recursive: true });
       writeFileSync(filePath, output.join("\n\n"));
     }
