@@ -1,6 +1,6 @@
 import { readdirSync } from "node:fs";
 import path from "node:path";
-import type { Eat } from "./type";
+import type { Dough } from "./type";
 
 function findFiles({ dir, ext }: { dir: string; ext: string }) {
   return readdirSync(dir, { withFileTypes: true }).flatMap(
@@ -19,7 +19,7 @@ function findFiles({ dir, ext }: { dir: string; ext: string }) {
 export async function loader({
   srcDir = "./",
   ext = ".mi.ts",
-}: Pick<Eat, "srcDir" | "ext">) {
+}: Pick<Dough, "srcDir" | "ext">) {
   const files = findFiles({ dir: srcDir, ext });
 
   for (const file of files.filter((f) => f.endsWith(ext))) {
