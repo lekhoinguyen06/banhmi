@@ -19,8 +19,8 @@ export function MDPlugin({
   fileName,
   title,
   ext = "mdx",
-}: MDPluginProps) {
-  return (tray: Tray) => {
+}: MDPluginProps): (tray: Tray) => void {
+  return (tray: Tray): void => {
     for (const bread of tray) {
       const frontMatterOutput = frontMatter?.key
         ? [

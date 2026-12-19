@@ -19,7 +19,7 @@ function findFiles({ dir, ext }: { dir: string; ext: string }) {
 export async function loader({
   srcDir = "./",
   ext = ".mi.ts",
-}: Pick<Dough, "srcDir" | "ext">) {
+}: Pick<Dough, "srcDir" | "ext">): Promise<void> {
   const files = findFiles({ dir: srcDir, ext });
 
   for (const file of files.filter((f) => f.endsWith(ext))) {

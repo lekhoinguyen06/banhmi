@@ -1,5 +1,9 @@
 # Change log
 
+## v0.2.4
+
+- Explicit type declaration.
+
 ## v0.2.3
 
 - Add build script before publish
