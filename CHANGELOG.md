@@ -1,5 +1,12 @@
 # Change log
 
+## v0.2.2
+
+- Rename `dough` to `prepare`, `bake` to `mix`, `eat` to `bake`
+- Add `eat` method to eat seperately from `bake` and does not generate lock file
+- Rename type `Dough` to `Flour`, `Eat` to `Dough`
+- Add `Eat` type
+
 ## v0.2.1
 
 - Declare explicit return type for `dough` function.

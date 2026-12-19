@@ -1,6 +1,6 @@
-import { dough } from "../../../src";
+import { prepare } from "../../../src";
 
-export const context = dough({
+export const context = prepare({
   name: "project",
   version: "1.0.0",
   keys: ["domain", "domain-first", "domain-first-second"],

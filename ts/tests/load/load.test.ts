@@ -12,7 +12,7 @@ function getLock() {
 
 describe("load", () => {
   test("should load from src/index.mi.ts", async () => {
-    await context.eat({
+    await context.bake({
       outDir: OUTDIR,
     });
 

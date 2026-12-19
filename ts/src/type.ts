@@ -1,12 +1,10 @@
-export type Dough<D extends string> = {
+export type Flour<D extends string> = {
   name: string;
   version: string;
   keys: readonly D[];
 };
 
-export type Tray = Bread<string>[];
-
-export type Eat = {
+export type Dough = {
   srcDir?: string;
   outDir?: string;
   ext?: string;
@@ -21,8 +19,16 @@ export type Bread<D extends string> = {
   clause?: Record<string, string>;
 };
 
+export type Tray = Bread<string>[];
+
 export type Lock = {
   name: string;
   version: string;
   tray: Tray;
+};
+
+export type Eat = {
+  tray: Tray;
+  outPath: string;
+  plugins?: [(tray: Tray) => void];
 };

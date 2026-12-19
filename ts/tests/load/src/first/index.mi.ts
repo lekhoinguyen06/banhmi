@@ -1,6 +1,6 @@
 import { context } from "../banhmi";
 
-context.bake({
+context.mix({
   key: "domain-first",
   ubiquitous: "First",
   description: "description",
