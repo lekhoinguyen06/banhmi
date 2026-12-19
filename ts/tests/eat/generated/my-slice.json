@@ -1,0 +1,13 @@
+[
+  {
+    "key": "domain",
+    "ubiquitous": "Domain",
+    "description": "The domain of the project",
+    "declaration": {
+      "first": "First, this is first."
+    },
+    "clause": {
+      "rule": "This is a rule"
+    }
+  }
+]

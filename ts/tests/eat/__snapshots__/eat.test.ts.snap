@@ -1,0 +1,17 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`eat should  1`] = `
+[
+  {
+    "clause": {
+      "rule": "This is a rule",
+    },
+    "declaration": {
+      "first": "First, this is first.",
+    },
+    "description": "The domain of the project",
+    "key": "domain",
+    "ubiquitous": "Domain",
+  },
+]
+`;
