@@ -1,13 +1,13 @@
-import { dough } from "../../ts/src";
+import { prepare, eat } from "../../ts/src";
 import { MDPlugin } from "../../ts/src/plugins/md";
 
-const banhmi = dough({
+const banhmi = prepare({
   name: "banhmi",
   version: "0.2.0",
   keys: ["banhmi", "banhmi_why", "banhmi_concept", "getting_started"],
 });
 
-const b = banhmi.bake({
+const b = banhmi.mix({
   key: "banhmi",
   ubiquitous: "🍞 bánh mì",
   description: '"bánh mì" is a Vietnamese word that means bread.',
@@ -18,7 +18,19 @@ const b = banhmi.bake({
   },
 });
 
-const why = banhmi.bake({
+eat({
+  tray: [b],
+  plugins: [
+    MDPlugin({
+      outDir: new URL("README.md", import.meta.url).pathname,
+      frontMatter: {
+        key: false,
+      },
+    }),
+  ],
+});
+
+const why = banhmi.mix({
   key: "banhmi_why",
   ubiquitous: "Why",
   description: "The reason behind 🍞 bánh mì.",
@@ -31,20 +43,23 @@ const why = banhmi.bake({
   },
 });
 
-const getting_started = banhmi.bake({
+const getting_started = banhmi.mix({
   key: "getting_started",
   ubiquitous: "Getting Started",
-  description: "Prepare the dough, bake it, eat it.",
+  description: "Prepare the flour, mix the dough, bake it, eat it.",
   declaration: {
     Installation: ["```npm", "npm i -D banhmi@latest", "```"].join("\n"),
   },
 });
 
-banhmi.eat({
+banhmi.bake({
   outDir: new URL("./generated/", import.meta.url).pathname,
   plugins: [
     MDPlugin({
       outDir: new URL("../content/docs/", import.meta.url).pathname,
+      frontMatter: {
+        key: true,
+      },
     }),
   ],
 });

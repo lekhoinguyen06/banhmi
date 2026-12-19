@@ -21,7 +21,7 @@
     {
       "key": "getting_started",
       "ubiquitous": "Getting Started",
-      "description": "Prepare the dough, bake it, eat it.",
+      "description": "Prepare the flour, mix the dough, bake it, eat it.",
       "declaration": {
         "Installation": "```npm\nnpm i -D banhmi@latest\n```"
       }
