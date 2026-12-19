@@ -4,11 +4,13 @@ export type Flour<D extends string> = {
   keys: readonly D[];
 };
 
+type Plugin = (bread: Bread<string>) => void;
+
 export type Dough = {
   srcDir?: string;
   outDir?: string;
   ext?: string;
-  plugins?: [(tray: Tray) => void];
+  plugins?: Plugin[];
 };
 
 export type Bread<D extends string> = {
@@ -28,6 +30,6 @@ export type Lock = {
 };
 
 export type Eat = {
-  tray: Tray;
-  plugins?: [(tray: Tray) => void];
+  bread: Bread<string>;
+  plugins?: Plugin[];
 };

@@ -38,7 +38,9 @@ export function prepare<const D extends string>({
       });
 
       for (const plugin of plugins ?? []) {
-        plugin(tray);
+        for (const bread of lock.tray) {
+          plugin(bread);
+        }
       }
 
       const lockFilePath = path.resolve(outDir, "banhmi.lock.json");

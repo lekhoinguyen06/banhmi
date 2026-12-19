@@ -1,7 +1,7 @@
 import type { Eat } from "./type";
 
-export function eat({ tray, plugins }: Eat): void {
+export function eat({ bread, plugins }: Eat): void {
   for (const plugin of plugins ?? []) {
-    plugin(tray);
+    plugin(bread);
   }
 }

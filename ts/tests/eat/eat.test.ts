@@ -8,7 +8,7 @@ import { MDPlugin } from "../../src/plugins";
 const OUTDIR = import.meta.dir + "/generated";
 
 function getMarkdown() {
-  const slicePath = path.join(OUTDIR, "domain.mdx");
+  const slicePath = path.join(OUTDIR, "domain.md");
   return readFileSync(slicePath, "utf-8");
 }
 
@@ -33,7 +33,7 @@ describe("eat", () => {
     });
 
     eat({
-      tray: [slice],
+      bread: slice,
       plugins: [
         MDPlugin({
           outDir: OUTDIR,

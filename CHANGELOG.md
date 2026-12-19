@@ -3,6 +3,7 @@
 ## v0.2.4
 
 - Explicit type declaration.
+- Plugin receive bread instead of tray.
 
 ## v0.2.3
 
