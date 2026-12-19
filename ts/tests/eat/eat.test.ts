@@ -3,12 +3,13 @@ import { readFileSync } from "node:fs";
 import { describe, expect, test } from "bun:test";
 import { prepare } from "../../src";
 import { eat } from "../../src/eat";
+import { MDPlugin } from "../../src/plugins";
 
 const OUTDIR = import.meta.dir + "/generated";
 
-function getSlice() {
-  const slicePath = path.join(OUTDIR, "my-slice.json");
-  return JSON.parse(readFileSync(slicePath, "utf-8"));
+function getMarkdown() {
+  const slicePath = path.join(OUTDIR, "domain.mdx");
+  return readFileSync(slicePath, "utf-8");
 }
 
 describe("eat", () => {
@@ -33,9 +34,16 @@ describe("eat", () => {
 
     eat({
       tray: [slice],
-      outPath: path.join(OUTDIR, "my-slice.json"),
+      plugins: [
+        MDPlugin({
+          outDir: OUTDIR,
+          frontMatter: {
+            key: true,
+          },
+        }),
+      ],
     });
 
-    expect(getSlice()).toMatchSnapshot();
+    expect(getMarkdown()).toMatchSnapshot();
   });
 });
