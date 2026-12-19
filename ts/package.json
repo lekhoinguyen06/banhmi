@@ -1,6 +1,6 @@
 {
   "name": "banhmi",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "\"bánh mì\" is a Vietnamese word that means bread.",
   "author": "lekhoinguyen06",
   "repository": {
@@ -39,7 +39,8 @@
   ],
   "scripts": {
     "build": "bunup",
-    "dev": "bunup --watch"
+    "dev": "bunup --watch",
+    "deploy": "bunup && npm publish"
   },
   "devDependencies": {
     "@types/bun": "latest",

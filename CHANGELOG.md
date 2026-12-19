@@ -1,5 +1,9 @@
 # Change log
 
+## v0.2.3
+
+- Add build script before publish
+
 ## v0.2.2
 
 - Rename `dough` to `prepare`, `bake` to `mix`, `eat` to `bake`
