@@ -29,6 +29,5 @@ export type Lock = {
 
 export type Eat = {
   tray: Tray;
-  outPath: string;
   plugins?: [(tray: Tray) => void];
 };
