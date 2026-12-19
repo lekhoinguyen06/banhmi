@@ -19,7 +19,7 @@ const b = banhmi.mix({
 });
 
 eat({
-  tray: [b],
+  bread: b,
   plugins: [
     MDPlugin({
       outDir: new URL("../../", import.meta.url).pathname,
