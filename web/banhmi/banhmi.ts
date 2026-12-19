@@ -22,10 +22,13 @@ eat({
   tray: [b],
   plugins: [
     MDPlugin({
-      outDir: new URL("README.md", import.meta.url).pathname,
+      outDir: new URL("../../", import.meta.url).pathname,
       frontMatter: {
         key: false,
       },
+      title: "🍞 bánh mì",
+      fileName: "README",
+      ext: "md",
     }),
   ],
 });
